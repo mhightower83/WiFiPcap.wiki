@@ -8,7 +8,7 @@ See [Get ESP32/ESP8266 MAC Address and Change It (Arduino IDE)](https://randomne
 
 Many Network Adapters have options for overriding the default unique MAC address.
 
-When changing the MAC address it is a good idea to set the not-unique bit. Thus, if we are making up a MAC Address we could have something like `02:DD:00:12:34:56`. For conveyance, I would keep the last 3 bytes of the original MAC address and just change the OUI part. For a small test Network, they are not likely to collide.
+When changing the MAC address it is a good idea to set the [not-unique bit](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf#page=6). Thus, if we are making up a MAC Address we could have something like `02:DD:00:12:34:56`. For conveyance, I would keep the last 3 bytes of the original MAC address and just change the OUI part. For a small test Network, they are not likely to collide.
 
 A typical script command line might look like this:
 ```
