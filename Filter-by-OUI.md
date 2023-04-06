@@ -1,4 +1,4 @@
-# `--oui '02:dd:00'`
+# `--oui '02:DD:00'`
 The MAC address is a total 0f 6 bytes (standards will call them octets). The first three bytes of the MAC address are the OUI, Organizational Unique Identifier, part. The OUI is administered by the IEEE and uniquely identifies the Vendor.  The Vendor is responsible for ensuring that the last 3 bytes paired with OUI are globally unique.
 
 In the OUI, the first two least significant bits of the first byte are special. Bit 0 when set, indicates a multicast address. Bit 1 when set, indicates that the MAC address is not unique. I will come back to this.
