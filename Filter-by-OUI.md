@@ -1,0 +1,21 @@
+# `--oui '02:dd:00'`
+The MAC address is a total 0f 6 bytes (standards will call them octets). The first three bytes of the MAC address are the OUI, Organizational Unique Identifier, part. The OUI is administered by the IEEE and uniquely identifies the Vendor.  The Vendor is responsible for ensuring that the last 3 bytes paired with OUI are globally unique.
+
+In the OUI, the first two least significant bits of the first byte are special. Bit 0 when set, indicates a multicast address. Bit 1 when set, indicates that the MAC address is not unique. I will come back to this.
+
+If a group of devices all have the same `OUI`, filtering on the OUI could greatly reduce traffic through the USB CDC interface. If all your ESPs have different OUIs, you could update your sketch to change the MAC address such that they all occupy the same OUI address space.
+See [Get ESP32/ESP8266 MAC Address and Change It (Arduino IDE)](https://randomnerdtutorials.com/get-change-esp32-esp8266-mac-address-arduino/) for details.
+
+Many Network Adapters have options for overriding the default unique MAC address.
+
+When changing the MAC address it is a good idea to set the not-unique bit. Thus, if we are making up MAC Addresses we would have something like `02:DD:00:12:34:56`. For conveyance, I would keep the last 3 bytes of the original MAC address. For a small test Network, they are not likely to collide.
+
+A typical script command line might look like this:
+```
+esp32shark.py --oui "02:DD:00"
+```
+
+In the case where we want to see the DHCP negotiation we need to add `--multicast`. If we know our DHCP server always responds with broadcast we could use `--broadcast`.
+```
+esp32shark.py --oui "02:DD:00" --broadcast
+```
