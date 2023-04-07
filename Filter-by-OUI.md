@@ -17,7 +17,7 @@ esp32shark.py --oui "02:DD:00"
 
 In the case where we want to see the DHCP negotiation we need to add `--multicast`. If we know our DHCP server always responds with broadcast we could use `--broadcast`.
 ```
-esp32shark.py --oui "02:DD:00" --broadcast
+esp32shark.py --oui "02:DD:00" --broadcast --filter "session"
 ```
 <!--
 > I going from memory here. So this might be wrong or off a bit. My recollection is most DHCP servers use broadcast because some of the early (I am talking museum early) Network Adapters didn't support multicast in the hardware. I think the RFC suggests it should be multicast.
