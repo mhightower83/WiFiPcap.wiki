@@ -1,6 +1,13 @@
 ### Make your test environment deterministic
 If you have a Network Mesh Network with multiple APs, that your test devices and host may connect to. You will need to change configurations to make the connections more deterministic. You need to pick an AP in the mesh that all of your test devices and host are near. Change their configurations to pick the BSSID of that AP. Otherwise, you may only capture part of the Network conversation. Just because they are connected to the same AP now does not mean they will reconnect to the same later.
 
+### WPA2 tracing
+1. You need to set the password to your test AP in Wireshark
+1. You will need to reconnect the devices you are tracing to your test AP, while Wireshark is logging.
+1. With these considerations, you should be able to see the content of the captured data packets.
+1. TODO: Add a link to Wireshark's WiKi showing how to do this.
+1. If experiencing dropped packets, experiment with different filter options.
+
 ### Ubuntu misc
 To find the channel to which Ubuntu WiFi is connected.
 ```
