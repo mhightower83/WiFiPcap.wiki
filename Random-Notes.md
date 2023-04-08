@@ -11,4 +11,4 @@ To edit WiFi configuration
  nm-connection-editor
 ```
 # Ubuntu - Issue
-WiFiPcap fails to capture ping packets when Ubuntu is configured for 2.4 Gh band.
+After setting up a deterministic environment, WiFiPcap continues to fail to capture ping packets, while other ICMP unreachable packets are logged on Wireshark.
