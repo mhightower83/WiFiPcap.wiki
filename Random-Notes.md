@@ -6,7 +6,7 @@ If you have a Network Mesh Network with multiple APs, that your test devices and
 1. You will need to reconnect the devices you are tracing to your test AP, while Wireshark is logging.
 1. With these considerations, you should be able to see the content of the captured data packets.
 1. TODO: Add a link to Wireshark's WiKi showing how to do this.
-1. If experiencing dropped packets, experiment with different filter options.
+1. If experiencing dropped packets, experiment with different filter options. eg `esp32shark.py -c6 -o "b4:e6:2d" -b -f "session"`
 
 ### Ubuntu misc
 To find the channel to which Ubuntu WiFi is connected.
