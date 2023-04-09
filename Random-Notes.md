@@ -7,7 +7,7 @@ If you have a Network Mesh Network with multiple APs, that your test devices and
 1. With these considerations, you should be able to see the content of the captured data packets.
 1. TODO: Add a link to Wireshark's WiKi showing how to do this.
 1. If experiencing dropped packets, experiment with different filter options. eg `esp32shark.py -c6 -o "b4:e6:2d" -b -f "session"`
-1. To see any part of a ping request (ICMP echo), displayed by Wireshark. I had to have the AP authentication captured for both parties involved in the ping.
+1. To see any part of a ping request (ICMP echo), displayed by Wireshark. I had to have the AP authentication captured for both parties involved in the ping. Even if large packets were used, there was no indication of ping activity.
 
 ### Ubuntu misc
 To find the channel to which Ubuntu WiFi is connected.
