@@ -9,7 +9,7 @@ To add `mkbuildoptglobals.py`, get a copy of [`mkbuildoptglobals.py`](https://ra
 
 Add these updates to your `platform.local.txt` file:
 ```
-# This block add support for SketchName.ino.globals.h to an ESP32 build
+# This block adds support for SketchName.ino.globals.h to an ESP32 build
 #
 # To avoid build confusion when using SketchName.ino.globals.h, avoid using build_opt.h
 #
@@ -33,3 +33,12 @@ compiler.c.flags={compiler.c.flags.{build.mcu}} {compiler.warning_flags} {compil
 compiler.cpp.flags={compiler.cpp.flags.{build.mcu}} {compiler.warning_flags} {compiler.optimization_flags} {build.opt.flags}
 compiler.S.flags={compiler.S.flags.{build.mcu}} {compiler.warning_flags} {compiler.optimization_flags} {build.opt.flags}
 ```
+
+If you also have a `build_opt.h` file you will see this message.
+```
+*** Build options file '/home/mhightow/Arduino/ESPs/WiFiPcap/build_opt.h' not supported.
+***   Add build option content to '/home/mhightow/Arduino/ESPs/WiFiPcap/WiFiPcap.ino.globals.h'.
+***   Embedd compiler command-line options in a block comment starting with '/*@create-file:build.opt@'.
+***   Read more at https://arduino-esp8266.readthedocs.io/en/latest/faq/a06-global-build-options.html
+```
+In the case of the ESP32 having both `build_opt.h` and `SketchName.ino.globals.h` at the same time is very likely to create a confused build at some point. Only use one, _not_ both.
